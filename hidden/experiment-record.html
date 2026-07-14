@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>📂 實驗記錄 · 陳博士</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ccddcc;
+            font-family: 'Courier New', monospace;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .record-container {
+            max-width: 720px;
+            width: 100%;
+            background: #0f0f0f;
+            border: 1px solid #223322;
+            border-radius: 8px;
+            padding: 40px 35px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .record-header {
+            border-bottom: 1px solid #223322;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+
+        .record-header .top-secret {
+            color: #ff6644;
+            font-size: 12px;
+            letter-spacing: 3px;
+            border: 1px solid #ff664466;
+            padding: 2px 12px;
+            display: inline-block;
+            border-radius: 2px;
+        }
+
+        .record-header h1 {
+            color: #ddddcc;
+            font-size: 22px;
+            font-weight: normal;
+            margin-top: 12px;
+        }
+
+        .record-header .meta {
+            color: #556655;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .record-body {
+            line-height: 1.9;
+            font-size: 15px;
+            color: #bbccbb;
+        }
+
+        .record-body p {
+            margin-bottom: 16px;
+        }
+
+        .record-body .highlight {
+            color: #ffaa44;
+        }
+
+        .record-body .danger {
+            color: #ff5544;
+        }
+
+        .record-body .code-block {
+            background: #0a0a0a;
+            border-left: 3px solid #00cc88;
+            padding: 14px 18px;
+            margin: 16px 0 20px;
+            font-size: 13px;
+            color: #88bb88;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        .record-body .redacted {
+            background: #1a1a1a;
+            color: #1a1a1a;
+            padding: 0 6px;
+            user-select: none;
+            transition: color 0.3s;
+            cursor: help;
+        }
+
+        .record-body .redacted:hover {
+            color: #ffaa44;
+        }
+
+        .record-footer {
+            border-top: 1px solid #1a2a1a;
+            padding-top: 18px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #445544;
+        }
+
+        .record-footer .signature {
+            color: #668877;
+            margin-top: 8px;
+        }
+
+        .record-footer .warning {
+            color: #664444;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* 按鈕：回到主網站 */
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #446655;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid #223322;
+            padding: 6px 18px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #00cc88;
+            border-color: #00cc8866;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="record-container">
+
+        <div class="record-header">
+            <div class="top-secret">⚡ 機密 · 個人記錄</div>
+            <h1>📂 實驗記錄 #PR-07-004</h1>
+            <div class="meta">
+                研究員：陳志明 博士 · 職位：基因編輯部 資深研究員<br>
+                記錄日期：2074年8月17日 · 最後更新：2074年9月3日
+            </div>
+        </div>
+
+        <div class="record-body">
+
+            <p>
+                <span class="highlight">如果你正在讀這段文字，代表你成功進入了我的帳號。</span>
+                我不知道你是誰，但你一定不是局內的人——因為局內的人不會去找這個帳號。
+            </p>
+
+            <p>
+                我叫陳志明，是植物基因調控工程局基因編輯部的研究員。
+                我參與了代號 <span class="highlight">「Project: Genesis」</span> 的秘密計畫。
+            </p>
+
+            <p>
+                <span class="danger">我們欺騙了全世界。</span>
+            </p>
+
+            <p>
+                工程局的公開任務是「研究Primoris異變植物，尋找共存方案」。
+                但真正的任務是：<span class="highlight">逆向工程Primoris的加速基因，打造人類可控的超級作物。</span>
+            </p>
+
+            <p>
+                2074年7月13日，我們在一次基因重組實驗中發生了 <span class="danger">嚴重失誤</span>。
+                Primoris的加速基因與實驗室內儲存的<span class="redacted" title="真菌樣本">██████</span>樣本
+                發生了非預期的融合。
+            </p>
+
+            <div class="code-block">
+                ⚠️ 實驗日誌摘錄 · 2074.07.13 23:47
+
+                樣本 #47 出現異常細胞分化。
+                細胞壁結構改變，邊緣長出絲狀突起物。
+                分裂速度為正常值 147 倍。
+                推測：基因重組已完成。物種已不可逆轉變異。
+
+                —— 此日誌已被高層要求銷毀。但我保留了副本。
+            </div>
+
+            <p>
+                那就是 <span class="danger">第一代異變植物</span> 的誕生。
+            </p>
+
+            <p>
+                高層決定隱瞞。他們對外宣稱「異變植物是野外自然發生」，
+                並將所有相關記錄重新歸類為「外部威脅」。
+            </p>
+
+            <p>
+                <span class="highlight">但我知道真相。</span>
+                這不是自然演化。這是人類製造的災難。
+            </p>
+
+            <p>
+                我把這份記錄藏在自己的帳號裡。如果你正在讀——
+                <span class="highlight">請不要讓這個秘密被埋葬。</span>
+            </p>
+
+            <p style="margin-top: 20px; color: #668877;">
+                —— 陳志明 · 2074年9月3日
+            </p>
+
+            <p style="font-size:13px; color: #445544; margin-top:6px;">
+                🔍 附記：如果你想知道 Project: Genesis 的完整內容，
+                請搜尋檔案編號 <span style="color:#00aa77; cursor:pointer;" onclick="alert('🔒 檔案 PR-GENESIS-FULL 已被加密。需要更高權限。')">PR-GENESIS-FULL</span>。
+            </p>
+
+        </div>
+
+        <div class="record-footer">
+            <div class="signature">— 此記錄僅供研究員本人存取 · 未經授權不得複製 —</div>
+            <div class="warning">⚠️ 如果你不是陳志明，請立即關閉此頁面。存取已記錄。</div>
+            <a href="/PGREB/../index.html" class="back-btn">← 返回主網站</a>
+        </div>
+
+    </div>
+
+    <script>
+        // 檢查是否從登入頁面來（防止直接輸入網址）
+        if (!localStorage.getItem('pgreb_logged_in')) {
+            document.body.innerHTML = `
+                <div style="text-align:center; padding:80px 20px; color:#445544; font-family:'Courier New',monospace;">
+                    <h1 style="color:#ff5544; font-weight:normal;">⛔ 未授權存取</h1>
+                    <p style="margin-top:12px;">你沒有權限檢視此頁面。</p>
+                    <p style="font-size:13px; color:#334433; margin-top:6px;">請返回 <a href="../index.html" style="color:#00aa77;">主網站</a>。</p>
+                </div>
+            `;
+        }
+
+        // 控制台隱藏訊息
+        console.log('%c📂 你找到了陳博士的記錄。', 'font-size:16px; color:#ffaa44;');
+        console.log('%c現在你知道真相了。你要怎麼做？', 'font-size:13px; color:#668877;');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+/* ============================================================
+   植物基因調控工程局 · 全域共用樣式
+   PLANT GENE REGULATION ENGINEERING BUREAU
+   ============================================================ */
+
+/* ===== CSS 變數 ===== */
+:root {
+    --primary: #0a2a1f;
+    --primary-light: #1a4a3a;
+    --primary-dark: #061812;
+    --accent: #00bb88;
+    --accent-hover: #00ddaa;
+    --accent-glow: rgba(0, 187, 136, 0.25);
+    --gold: #c8a84e;
+    --gold-dim: rgba(200, 168, 78, 0.15);
+    --text-dark: #0a1a14;
+    --text-muted: #4a5a52;
+    --text-light: #88aa9a;
+    --bg-white: #ffffff;
+    --bg-light: #f4f6f5;
+    --bg-off: #e8eeec;
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 16px 56px rgba(0, 0, 0, 0.12);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== 全域重置 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== 頂部資訊欄 ===== */
+.top-bar {
+    background: var(--primary-dark);
+    color: var(--text-light);
+    font-size: 0.75rem;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    letter-spacing: 0.3px;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-bar .left i {
+    color: var(--accent);
+    font-size: 0.65rem;
+}
+
+.top-bar .right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.top-bar .right .internal-entry {
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.top-bar .right .internal-entry:hover {
+    color: var(--accent);
+}
+
+.top-bar .right a {
+    color: var(--text-light);
+    transition: var(--transition);
+    font-size: 0.7rem;
+}
+
+.top-bar .right a:hover {
+    color: #ffffff;
+}
+
+.top-bar .divider {
+    color: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== 頁首 Header ===== */
+.header {
+    background: var(--bg-white);
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(10, 42, 31, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-brand .logo {
+    height: 56px;
+    width: auto;
+    transition: var(--transition);
+}
+
+.header-brand .logo:hover {
+    transform: scale(1.02);
+}
+
+.header-brand .title h1 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.header-brand .title .sub {
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.header-info {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.header-info .location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+.header-info .location i {
+    color: var(--accent);
+    font-size: 0.7rem;
+}
+
+.header-info .update {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+/* ===== 導航列 ===== */
+.nav {
+    background: var(--primary);
+    border-bottom: 2px solid var(--accent);
+}
+
+.nav .container {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 12px 28px;
+    transition: var(--transition);
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav a i {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.nav a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.nav a.active {
+    color: #ffffff;
+    border-bottom-color: var(--accent);
+    background: rgba(0, 187, 136, 0.08);
+}
+
+/* ===== 頁面標題 ===== */
+.page-header {
+    background: var(--bg-off);
+    padding: 40px 0 32px;
+    border-bottom: 1px solid #d0ddd8;
+}
+
+.page-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header-text .breadcrumb {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.page-header-text .breadcrumb a {
+    color: var(--accent);
+    transition: var(--transition);
+}
+
+.page-header-text .breadcrumb a:hover {
+    color: var(--accent-hover);
+}
+
+.page-header-text .breadcrumb i {
+    font-size: 0.55rem;
+    margin: 0 6px;
+    color: #b0c0b8;
+}
+
+.page-header-text h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.3px;
+}
+
+.page-header-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+    margin-top: 2px;
+}
+
+.page-header-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.2;
+    flex-shrink: 0;
+}
+
+/* ===== 頁尾 ===== */
+.footer {
+    background: var(--primary-dark);
+    color: var(--text-light);
+    padding: 48px 0 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.footer .container {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.footer-col p,
+.footer-col li {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li a {
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.footer-col ul li a:hover {
+    color: var(--accent);
+}
+
+.footer-col .social {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.footer-col .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-light);
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.footer-col .social a:hover {
+    background: var(--accent);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.footer .brand-footer {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 20px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.footer .brand-footer .version {
+    color: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.footer .brand-footer .version:hover {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.footer .brand-footer .version i {
+    margin-right: 4px;
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 1024px) {
+    .footer .container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .footer .brand-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .header-brand {
+        flex-direction: column;
+        text-align: center;
+    }
+    .header-info {
+        text-align: center;
+    }
+    .header-info .location {
+        justify-content: center;
+    }
+    .nav .container {
+        gap: 0;
+    }
+    .nav a {
+        padding: 10px 14px;
+        font-size: 0.75rem;
+    }
+    .nav a i {
+        display: none;
+    }
+    .page-header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    .page-header-icon {
+        display: none;
+    }
+    .page-header-text h1 {
+        font-size: 1.6rem;
+    }
+    .footer .container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+    .footer-col .social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-bar .container {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.7rem;
+    }
+    .header-brand .logo {
+        height: 44px;
+    }
+    .header-brand .title h1 {
+        font-size: 1.1rem;
+    }
+    .header-brand .title .sub {
+        font-size: 0.55rem;
+    }
+}

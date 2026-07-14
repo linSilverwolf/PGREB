@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>內部系統登入 · 植物基因調控工程局</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: #00cc88;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: #0f0f0f;
+            border: 1px solid #00cc8844;
+            border-radius: 10px;
+            padding: 45px 40px 40px;
+            width: 420px;
+            max-width: 95%;
+            box-shadow: 0 0 40px rgba(0, 204, 136, 0.06);
+        }
+
+        .login-header {
+            text-align: center;
+            border-bottom: 1px solid #00cc8833;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .login-header h1 {
+            font-size: 18px;
+            color: #00cc88;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .login-header .sub {
+            font-size: 12px;
+            color: #446655;
+            margin-top: 4px;
+        }
+
+        .login-field {
+            margin-bottom: 18px;
+        }
+
+        .login-field label {
+            display: block;
+            font-size: 12px;
+            color: #668877;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .login-field input {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #223322;
+            border-radius: 4px;
+            padding: 10px 14px;
+            color: #00cc88;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .login-field input:focus {
+            border-color: #00cc88;
+        }
+
+        .login-field input::placeholder {
+            color: #334433;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #00cc8833;
+            border: 1px solid #00cc8866;
+            border-radius: 4px;
+            padding: 11px;
+            color: #00cc88;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 6px;
+            letter-spacing: 2px;
+        }
+
+        .login-btn:hover {
+            background: #00cc8855;
+            border-color: #00cc88;
+        }
+
+        .login-error {
+            color: #ff6644;
+            font-size: 13px;
+            margin-top: 14px;
+            text-align: center;
+            min-height: 24px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #112211;
+            font-size: 11px;
+            color: #334433;
+        }
+
+        .login-footer span {
+            color: #446655;
+        }
+
+        /* 登入成功後的動畫 */
+        .login-success {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .login-success .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .login-success h2 {
+            color: #00cc88;
+            font-weight: normal;
+            font-size: 20px;
+        }
+
+        .login-success p {
+            color: #668877;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .login-success .redirect {
+            color: #00aa77;
+            font-size: 13px;
+            margin-top: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .login-success .redirect:hover {
+            color: #00ffaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container" id="loginBox">
+
+        <!-- 登入表單 -->
+        <div id="loginForm">
+            <div class="login-header">
+                <h1>🔐 內部系統登入</h1>
+                <div class="sub">植物基因調控工程局 · 研究員入口</div>
+            </div>
+
+            <div class="login-field">
+                <label>👤 帳號</label>
+                <input type="text" id="username" placeholder="研究員編號" autocomplete="off">
+            </div>
+
+            <div class="login-field">
+                <label>🔑 密碼</label>
+                <input type="password" id="password" placeholder="密碼" autocomplete="off">
+            </div>
+
+            <button class="login-btn" id="loginBtn">登入系統</button>
+
+            <div class="login-error" id="loginError"></div>
+
+            <div class="login-footer">
+                <span>⚠️ 未經授權存取將被記錄</span><br>
+                系統版本 v0.9.1
+            </div>
+        </div>
+
+        <!-- 登入成功畫面（一開始隱藏） -->
+        <div class="login-success" id="loginSuccess">
+            <div class="icon">📂</div>
+            <h2>存取已驗證</h2>
+            <p>歡迎回來，研究員 <span id="displayUser" style="color:#00ffaa;"></span></p>
+            <p style="font-size:12px; color:#445544; margin-top:4px;">你有一封未讀訊息。</p>
+            <div class="redirect" onclick="goToRecord()">📨 開啟訊息 →</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        // 正確的帳號與密碼（藏在這個頁面的原始碼中）
+        // 玩家可以從其他頁面的線索中拼湊出來
+        // ============================================================
+
+        const VALID_USERNAME = 'DR_CHEN_47';
+        const VALID_PASSWORD = 'Genesis_2074';
+
+        // 登入按鈕
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorEl = document.getElementById('loginError');
+
+            // 檢查是否為空
+            if (!username || !password) {
+                errorEl.textContent = '⚠️ 請輸入帳號與密碼。';
+                return;
+            }
+
+            // 驗證
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                // ✅ 登入成功
+                errorEl.textContent = '';
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('loginSuccess').style.display = 'block';
+                document.getElementById('displayUser').textContent = username;
+
+                // 記錄登入狀態
+                localStorage.setItem('pgreb_logged_in', 'true');
+                localStorage.setItem('pgreb_user', username);
+
+                // 觸發控制台訊息
+                console.log('%c✅ 登入成功。研究員 ' + username + '，你有一封未讀訊息。', 'color:#00ffaa; font-size:14px;');
+
+            } else {
+                // ❌ 登入失敗
+                errorEl.textContent = '❌ 帳號或密碼錯誤。存取已記錄。';
+
+                // 錯誤三次後顯示隱藏提示
+                if (!window.loginAttempts) window.loginAttempts = 0;
+                window.loginAttempts++;
+
+                if (window.loginAttempts >= 3) {
+                    errorEl.textContent = '❌ 第三次錯誤。提示：線索在「研究項目」頁面的檔案名稱中。';
+                }
+            }
+        });
+
+        // 按 Enter 鍵也能登入
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+
+        // ============================================================
+        // 前往實驗員記錄
+        // ============================================================
+        function goToRecord() {
+            window.location.href = 'hidden/experiment-record.html';
+        }
+
+        // ============================================================
+        // 控制台彩蛋
+        // ============================================================
+        console.log('%c🔐 內部系統登入頁面', 'font-size:16px; color:#00cc88;');
+        console.log('%c提示：帳號與密碼藏在這個網站的某個角落。', 'font-size:12px; color:#446655;');
+        console.log('%c研究項目頁面 · 檔案名稱不是亂碼。', 'font-size:12px; color:#446655;');
+    </script>
+
+</body>
+</html>

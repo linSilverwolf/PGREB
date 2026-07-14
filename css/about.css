@@ -1,0 +1,215 @@
+/* ============================================================
+   關於我們頁面 · 展開卡片樣式
+   ============================================================ */
+
+.accordion-main {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.accordion-trigger {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    transition: var(--transition);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+}
+
+.accordion-trigger:hover {
+    background: var(--accent);
+    color: var(--primary-dark);
+    box-shadow: 0 8px 32px rgba(0, 187, 136, 0.25);
+    transform: translateY(-2px);
+}
+
+.trigger-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.accordion-trigger.active .trigger-icon {
+    transform: rotate(180deg);
+}
+
+.trigger-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+.accordion-trigger:hover .trigger-badge {
+    background: rgba(10, 42, 31, 0.15);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 10px;
+}
+
+.accordion-content.open {
+    max-height: 3000px;
+    padding: 30px 10px 10px;
+}
+
+.sub-card {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    border-left: 4px solid var(--accent);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.sub-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.sub-card-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 16px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    color: var(--primary);
+    transition: background 0.3s;
+}
+
+.sub-card-trigger:hover {
+    background: #f0f6f3;
+}
+
+.sub-icon {
+    font-size: 1.2rem;
+    color: var(--accent);
+    width: 28px;
+    text-align: center;
+}
+
+.sub-arrow {
+    margin-left: auto;
+    font-size: 1rem;
+    color: var(--text-light);
+    transition: transform 0.3s;
+}
+
+.sub-card-trigger.active .sub-arrow {
+    transform: rotate(45deg);
+    color: var(--accent);
+}
+
+.sub-card-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 22px;
+}
+
+.sub-card-detail.open {
+    max-height: 600px;
+    padding: 8px 22px 22px;
+}
+
+.sub-card-detail h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.sub-card-detail p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.sub-card-detail ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sub-card-detail ul li {
+    padding: 4px 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.sub-card-detail ul li i {
+    margin-right: 8px;
+    color: var(--accent);
+}
+
+.detail-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e8e4;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.detail-meta i {
+    margin-right: 4px;
+}
+
+.detail-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
+
+.detail-timeline span {
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 4px;
+}
+
+@media (max-width: 768px) {
+    .accordion-trigger {
+        padding: 14px 24px;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+    .trigger-badge {
+        display: none;
+    }
+    .sub-card-trigger {
+        font-size: 0.9rem;
+        padding: 14px 18px;
+    }
+    .sub-card-detail {
+        padding: 0 18px;
+    }
+    .sub-card-detail.open {
+        padding: 6px 18px 18px;
+    }
+    .detail-meta {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

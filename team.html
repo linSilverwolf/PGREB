@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>核心團隊 · 植物基因調控工程局</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/PGREB/css/style.css" />
+    <style>
+        /* 團隊頁面專用樣式 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .team-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-6px);
+        }
+
+        .team-card .card-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-card .card-body {
+            padding: 20px 24px 24px;
+            text-align: center;
+        }
+
+        .team-card .card-body .name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .team-card .card-body .role {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .team-card .card-body .bio {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .team-card .card-body .hint {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f4f2;
+            font-weight: 300;
+        }
+
+        .team-card .card-body .hint i {
+            color: var(--gold);
+            margin-right: 4px;
+        }
+
+        /* 陳博士特殊卡片 */
+        .team-card.featured {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 168, 78, 0.08);
+        }
+
+        .team-card.featured .card-body .role {
+            color: var(--gold);
+        }
+
+        .team-card.featured .card-body .badge-id {
+            display: inline-block;
+            background: rgba(200, 168, 78, 0.1);
+            color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 20px;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 頂部資訊欄 ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="left"><i class="fas fa-seedling"></i> <span>全球植物基因研究網絡 · 籌備中</span></div>
+            <div class="right">
+                <span class="internal-entry"><i class="fas fa-lock"></i> 內部入口</span>
+                <span class="divider">|</span>
+                <a href="#">EN</a>
+                <a href="#">中文</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 頁首 ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-brand">
+                <img src="/PGREB/assets/images/pgreb-logo.png" alt="局徽" class="logo">
+                <div class="title">
+                    <h1>植物基因調控工程局</h1>
+                    <div class="sub">PLANT GENE REGULATION ENGINEERING BUREAU · EST. 2074</div>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="location"><i class="fas fa-map-pin"></i> 亞太總部 · 雲南龍江</div>
+                <div class="update"><i class="far fa-clock"></i> 最後更新：2074.07.14</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 導航列 ===== -->
+    <nav class="nav">
+        <div class="container">
+            <a href="/PGREB/index.html"><i class="fas fa-home"></i> 首頁</a>
+            <a href="/PGREB/about.html"><i class="fas fa-info-circle"></i> 關於我們</a>
+            <a href="/PGREB/research.html"><i class="fas fa-flask"></i> 研究項目</a>
+            <a href="/PGREB/team.html" class="active"><i class="fas fa-users"></i> 核心團隊</a>
+            <a href="/PGREB/news.html"><i class="fas fa-newspaper"></i> 最新消息</a>
+            <a href="/PGREB/contact.html"><i class="fas fa-envelope"></i> 聯絡我們</a>
+        </div>
+    </nav>
+
+    <!-- ===== 頁面標題 ===== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <div class="page-header-text">
+                    <div class="breadcrumb"><a href="/PGREB/index.html">首頁</a> <i class="fas fa-chevron-right"></i> 核心團隊</div>
+                    <h1>核心團隊</h1>
+                    <p>來自全球頂尖研究機構的科學家與工程師</p>
+                </div>
+                <div class="page-header-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 團隊成員 ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="team-grid">
+
+                <!-- 1. 林正明 -->
+                <div class="team-card">
+                    <img src="/PGREB/assets/images/dr-lin-portrait.jpg" alt="林正明博士" class="card-image">
+                    <div class="card-body">
+                        <div class="name">林正明 博士</div>
+                        <div class="role">局長</div>
+                        <div class="bio">前亞太聯合指揮部農業顧問，負責工程局整體戰略規劃。</div>
+                        <div class="hint"><i class="fas fa-circle"></i> 窗戶上有什麼？</div>
+                    </div>
+                </div>
+
+                <!-- 2. 艾琳娜·卡爾森 -->
+                <div class="team-card">
+                    <img src="/PGREB/assets/images/dr-carlson-portrait.jpg" alt="艾琳娜·卡爾森博士" class="card-image">
+                    <div class="card-body">
+                        <div class="name">艾琳娜·卡爾森 博士</div>
+                        <div class="role">首席科學顧問</div>
+                        <div class="bio">全球知名植物遺傳學家，負責監督所有基因研究項目。</div>
+                        <div class="hint"><i class="fas fa-circle"></i> 實驗袍上的是什麼？</div>
+                    </div>
+                </div>
+
+                <!-- 3. 陳志明（核心） -->
+                <div class="team-card featured">
+                    <img src="/PGREB/assets/images/dr-chen-portrait.jpg" alt="陳志明博士" class="card-image">
+                    <div class="card-body">
+                        <div class="name">陳志明 博士</div>
+                        <div class="role">資深研究員 · 基因編輯部</div>
+                        <div class="badge-id"><i class="fas fa-id-badge"></i> DR_CHEN_47</div>
+                        <div class="bio">專精於CRISPR基因編輯技術，負責Genesis計畫的核心實驗。</div>
+                        <div class="hint" style="color:var(--gold);"><i class="fas fa-circle"></i> 左下角有什麼？</div>
+                    </div>
+                </div>
+
+                <!-- 4. 張鐵山 -->
+                <div class="team-card">
+                    <img src="/PGREB/assets/images/dr-zhang-portrait.jpg" alt="張鐵山博士" class="card-image">
+                    <div class="card-body">
+                        <div class="name">張鐵山 博士</div>
+                        <div class="role">工程總監</div>
+                        <div class="bio">負責實驗設備與工程設計，確保基因編輯實驗的精準執行。</div>
+                        <div class="hint"><i class="fas fa-circle"></i> 扳手上的反光？</div>
+                    </div>
+                </div>
+
+                <!-- 5. 瑪雅·羅德里格斯 -->
+                <div class="team-card">
+                    <img src="/PGREB/assets/images/dr-rodriguez-portrait.jpg" alt="瑪雅·羅德里格斯博士" class="card-image">
+                    <div class="card-body">
+                        <div class="name">瑪雅·羅德里格斯 博士</div>
+                        <div class="role">遺傳學部主任</div>
+                        <div class="bio">負責國際基因資料庫建置，確保全球科研數據的開放共享。</div>
+                        <div class="hint"><i class="fas fa-circle"></i> 螢幕上反射了什麼？</div>
+                    </div>
+                </div>
+
+                <!-- 6. 伊凡·沃羅諾夫 -->
+                <div class="team-card">
+                    <img src="/PGREB/assets/images/ivan-voronov-portrait.jpg" alt="伊凡·沃羅諾夫" class="card-image">
+                    <div class="card-body">
+                        <div class="name">伊凡·沃羅諾夫</div>
+                        <div class="role">地質與鑽探工程師</div>
+                        <div class="bio">負責地下實驗室建設，為敏感實驗提供隔離環境。</div>
+                        <div class="hint" style="color:#886644;"><i class="fas fa-circle"></i> 牆上的符號是什麼？</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 頁尾 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col">
+                <h4><i class="fas fa-seedling" style="color:var(--accent);"></i> 植物基因調控工程局</h4>
+                <p>PLANT GENE REGULATION ENGINEERING BUREAU</p>
+                <p style="font-size:0.75rem; color:rgba(255,255,255,0.15);">EST. 2074</p>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-map-marker-alt"></i> 聯絡資訊</h4>
+                <p><i class="fas fa-location-dot"></i> 亞太總部 · 中國雲南龍江</p>
+                <p><i class="fas fa-envelope"></i> contact@pgreb.org</p>
+                <p><i class="fas fa-phone"></i> +86 (0) 871-000-2074</p>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-link"></i> 快速連結</h4>
+                <ul>
+                    <li><a href="/PGREB/about.html">關於我們</a></li>
+                    <li><a href="/PGREB/research.html">研究項目</a></li>
+                    <li><a href="/PGREB/team.html">核心團隊</a></li>
+                    <li><a href="/PGREB/contact.html">聯絡我們</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-share-alt"></i> 社群</h4>
+                <div class="social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                <p style="font-size:0.7rem; color:rgba(255,255,255,0.12); margin-top:12px;">
+                    <i class="fas fa-shield-alt"></i> 資料安全加密傳輸
+                </p>
+            </div>
+            <div class="brand-footer">
+                <span>© 2074 植物基因調控工程局 · 保留所有權利</span>
+                <span class="version"><i class="fas fa-code"></i> 內部系統 v0.9.1</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/PGREB/js/main.js"></script>
+    <script>
+        console.log('%c👤 陳志明博士 · 研究員編號: DR_CHEN_47', 'font-size:13px; color:#c8a84e;');
+        console.log('%c🟡 所有博士的照片裡，都有黃色。你看到了嗎？', 'font-size:13px; color:#c8a84e;');
+    </script>
+</body>
+</html>
